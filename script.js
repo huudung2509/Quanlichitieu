@@ -88,17 +88,26 @@ function renderState(state) {
   } else {
     avatarPreviewImage.hidden = true;
     avatarPreviewText.hidden = false;
-    avatarImage.textContent = state.profile.name ? state.profile.name.charAt(0).toUpperCase() : "P";
+    avatarImage.textContent = state.profile.name
+      ? state.profile.name.charAt(0).toUpperCase()
+      : "P";
   }
 
-  profileSummaryText.textContent = state.profile.name ? state.profile.name : "Chỉnh hồ sơ";
+  profileSummaryText.textContent = state.profile.name
+    ? state.profile.name
+    : "Chỉnh hồ sơ";
 
-  const totalSpent = state.expenses.reduce((sum, expense) => sum + Number(expense.amount), 0);
+  const totalSpent = state.expenses.reduce(
+    (sum, expense) => sum + Number(expense.amount),
+    0,
+  );
   const budget = Number(state.profile.budget) || 0;
   const remaining = budget - totalSpent;
 
   totalSpentEl.textContent = formatCurrency(totalSpent);
-  remainingBalanceEl.textContent = formatCurrency(remaining >= 0 ? remaining : 0);
+  remainingBalanceEl.textContent = formatCurrency(
+    remaining >= 0 ? remaining : 0,
+  );
   expenseCountEl.textContent = state.expenses.length;
   expenseTableBody.innerHTML = "";
 

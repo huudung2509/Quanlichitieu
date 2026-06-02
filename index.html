@@ -1,177 +1,228 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản lý chi tiêu cá nhân</title>
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="app-shell">
-    <header class="app-header">
-      <div>
-        <h1>Quản lý chi tiêu cá nhân</h1>
-        <p>Ghi lại chi tiêu, chụp ảnh hàng hóa và tự động trừ tiền.</p>
-      </div>
-      <div class="header-actions">
-        <button id="profileButton" type="button" class="profile-button" aria-label="Mở hồ sơ">
-          <span id="avatarImage" class="avatar-circle"></span>
-          <span id="profileSummaryText">Chỉnh hồ sơ</span>
-        </button>
-        <a class="deploy-link" href="#readme">Deploy lên GitHub</a>
-      </div>
-    </header>
-
-    <div id="profileModal" class="modal hidden">
-      <div class="modal-dialog">
-        <div class="modal-header">
-          <div>
-            <h2>Hồ sơ cá nhân</h2>
-            <p>Chỉnh tên, email, ngân sách và ảnh đại diện.</p>
-          </div>
-          <button id="closeProfileModal" type="button" class="close-button">×</button>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý chi tiêu cá nhân</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Quản lý chi tiêu cá nhân</h1>
+          <p>Ghi lại chi tiêu, chụp ảnh hàng hóa và tự động trừ tiền.</p>
         </div>
-        <form id="profileForm" class="form-grid modal-form">
-          <label>
-            Ảnh đại diện
-            <div class="avatar-preview" id="avatarPreview">
-              <span id="avatarPreviewText">+</span>
-              <img id="avatarPreviewImage" alt="Ảnh đại diện" hidden />
+        <div class="header-actions">
+          <button
+            id="profileButton"
+            type="button"
+            class="profile-button"
+            aria-label="Mở hồ sơ"
+          >
+            <span id="avatarImage" class="avatar-circle"></span>
+            <span id="profileSummaryText">Chỉnh hồ sơ</span>
+          </button>
+          <a class="deploy-link" href="#readme">Deploy lên GitHub</a>
+        </div>
+      </header>
+
+      <div id="profileModal" class="modal hidden">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <div>
+              <h2>Hồ sơ cá nhân</h2>
+              <p>Chỉnh tên, email, ngân sách và ảnh đại diện.</p>
             </div>
-            <input id="profileAvatar" type="file" accept="image/*" />
-          </label>
-          <label>
-            Tên của bạn
-            <input id="profileName" type="text" placeholder="Nhập tên" />
-          </label>
-          <label>
-            Email
-            <input id="profileEmail" type="email" placeholder="Nhập email" />
-          </label>
-          <label>
-            Ngân sách tháng (VNĐ)
-            <input id="profileBudget" type="number" min="0" placeholder="Ví dụ: 5000000" />
-          </label>
-          <button type="submit" class="btn btn-primary">Lưu hồ sơ</button>
-        </form>
+            <button id="closeProfileModal" type="button" class="close-button">
+              ×
+            </button>
+          </div>
+          <form id="profileForm" class="form-grid modal-form">
+            <label>
+              Ảnh đại diện
+              <div class="avatar-preview" id="avatarPreview">
+                <span id="avatarPreviewText">+</span>
+                <img id="avatarPreviewImage" alt="Ảnh đại diện" hidden />
+              </div>
+              <input id="profileAvatar" type="file" accept="image/*" />
+            </label>
+            <label>
+              Tên của bạn
+              <input id="profileName" type="text" placeholder="Nhập tên" />
+            </label>
+            <label>
+              Email
+              <input id="profileEmail" type="email" placeholder="Nhập email" />
+            </label>
+            <label>
+              Ngân sách tháng (VNĐ)
+              <input
+                id="profileBudget"
+                type="number"
+                min="0"
+                placeholder="Ví dụ: 5000000"
+              />
+            </label>
+            <button type="submit" class="btn btn-primary">Lưu hồ sơ</button>
+          </form>
+        </div>
       </div>
+
+      <section class="grid-2">
+        <div class="card">
+          <div class="section-heading">
+            <h2>Thống kê nhanh</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-block">
+              <span>Tổng chi</span>
+              <strong id="totalSpent">0₫</strong>
+            </div>
+            <div class="stat-block">
+              <span>Số dư còn lại</span>
+              <strong id="remainingBalance">0₫</strong>
+            </div>
+            <div class="stat-block">
+              <span>Số giao dịch</span>
+              <strong id="expenseCount">0</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight-card">
+          <div class="section-heading">
+            <h2>2 hình thức nhập chi tiêu</h2>
+          </div>
+          <div class="modes">
+            <button
+              type="button"
+              id="showPhotoMode"
+              class="btn btn-secondary active"
+            >
+              Chụp ảnh + số tiền
+            </button>
+            <button type="button" id="showManualMode" class="btn btn-secondary">
+              Nhập tay
+            </button>
+          </div>
+          <div id="photoMode" class="mode-panel">
+            <form id="photoForm" class="form-grid">
+              <label>
+                Ảnh hàng hóa / hóa đơn
+                <input id="photoFile" type="file" accept="image/*" required />
+                <small class="hint"
+                  >Trên điện thoại chọn camera hoặc file; trên máy tính chọn ảnh
+                  từ thiết bị.</small
+                >
+              </label>
+              <div class="image-preview" id="photoPreviewContainer" hidden>
+                <img id="photoPreview" alt="Ảnh chi tiêu" />
+              </div>
+              <label>
+                Số tiền (VNĐ)
+                <input
+                  id="photoAmount"
+                  type="number"
+                  min="0"
+                  step="1000"
+                  placeholder="Nhập số tiền"
+                  required
+                />
+              </label>
+              <label>
+                Ghi chú (ví dụ: Mua cà phê, rau củ, ...)
+                <input id="photoNote" type="text" placeholder="Nhập ghi chú" />
+              </label>
+              <button type="submit" class="btn btn-primary">
+                Thêm chi tiêu từ ảnh
+              </button>
+            </form>
+          </div>
+          <div id="manualMode" class="mode-panel hidden">
+            <form id="manualForm" class="form-grid">
+              <label>
+                Tên chi tiêu
+                <input
+                  id="manualTitle"
+                  type="text"
+                  placeholder="Ví dụ: Đi chợ"
+                  required
+                />
+              </label>
+              <label>
+                Số tiền (VNĐ)
+                <input
+                  id="manualAmount"
+                  type="number"
+                  min="0"
+                  step="1000"
+                  placeholder="Nhập số tiền"
+                  required
+                />
+              </label>
+              <label>
+                Loại chi tiêu
+                <select id="manualCategory">
+                  <option value="Ăn uống">Ăn uống</option>
+                  <option value="Mua sắm">Mua sắm</option>
+                  <option value="Di chuyển">Di chuyển</option>
+                  <option value="Giải trí">Giải trí</option>
+                  <option value="Khác">Khác</option>
+                </select>
+              </label>
+              <label>
+                Ngày chi tiêu
+                <input id="manualDate" type="date" />
+              </label>
+              <button type="submit" class="btn btn-primary">
+                Thêm chi tiêu
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-heading">
+          <h2>Danh sách chi tiêu</h2>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Ngày</th>
+                <th>Ghi chú</th>
+                <th>Loại</th>
+                <th>Số tiền</th>
+                <th>Ảnh</th>
+              </tr>
+            </thead>
+            <tbody id="expenseTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="readme" class="card docs-card">
+        <div class="section-heading">
+          <h2>Hướng dẫn deploy lên GitHub</h2>
+        </div>
+        <ol>
+          <li>Tạo kho chứa mới trên GitHub.</li>
+          <li>Đẩy toàn bộ thư mục `finance` lên kho.</li>
+          <li>Vào Settings &gt; Pages, chọn branch `main` và thư mục `/`.</li>
+          <li>Lưu lại. GitHub Pages sẽ tạo đường dẫn tĩnh cho trang.</li>
+          <li>
+            Mở `index.html` trên trình duyệt hoặc truy cập link GitHub Pages.
+          </li>
+        </ol>
+        <p>
+          Ứng dụng lưu dữ liệu hồ sơ và chi tiêu trong trình duyệt, nên bạn có
+          thể dùng lại khi mở lại trang.
+        </p>
+      </section>
     </div>
 
-    <section class="grid-2">
-      <div class="card">
-        <div class="section-heading">
-          <h2>Thống kê nhanh</h2>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-block">
-            <span>Tổng chi</span>
-            <strong id="totalSpent">0₫</strong>
-          </div>
-          <div class="stat-block">
-            <span>Số dư còn lại</span>
-            <strong id="remainingBalance">0₫</strong>
-          </div>
-          <div class="stat-block">
-            <span>Số giao dịch</span>
-            <strong id="expenseCount">0</strong>
-          </div>
-        </div>
-      </div>
-
-      <div class="card highlight-card">
-        <div class="section-heading">
-          <h2>2 hình thức nhập chi tiêu</h2>
-        </div>
-        <div class="modes">
-          <button type="button" id="showPhotoMode" class="btn btn-secondary active">Chụp ảnh + số tiền</button>
-          <button type="button" id="showManualMode" class="btn btn-secondary">Nhập tay</button>
-        </div>
-        <div id="photoMode" class="mode-panel">
-          <form id="photoForm" class="form-grid">
-            <label>
-              Ảnh hàng hóa / hóa đơn
-              <input id="photoFile" type="file" accept="image/*" required />
-              <small class="hint">Trên điện thoại chọn camera hoặc file; trên máy tính chọn ảnh từ thiết bị.</small>
-            </label>
-            <div class="image-preview" id="photoPreviewContainer" hidden>
-              <img id="photoPreview" alt="Ảnh chi tiêu" />
-            </div>
-            <label>
-              Số tiền (VNĐ)
-              <input id="photoAmount" type="number" min="0" step="1000" placeholder="Nhập số tiền" required />
-            </label>
-            <label>
-              Ghi chú (ví dụ: Mua cà phê, rau củ, ...) 
-              <input id="photoNote" type="text" placeholder="Nhập ghi chú" />
-            </label>
-            <button type="submit" class="btn btn-primary">Thêm chi tiêu từ ảnh</button>
-          </form>
-        </div>
-        <div id="manualMode" class="mode-panel hidden">
-          <form id="manualForm" class="form-grid">
-            <label>
-              Tên chi tiêu
-              <input id="manualTitle" type="text" placeholder="Ví dụ: Đi chợ" required />
-            </label>
-            <label>
-              Số tiền (VNĐ)
-              <input id="manualAmount" type="number" min="0" step="1000" placeholder="Nhập số tiền" required />
-            </label>
-            <label>
-              Loại chi tiêu
-              <select id="manualCategory">
-                <option value="Ăn uống">Ăn uống</option>
-                <option value="Mua sắm">Mua sắm</option>
-                <option value="Di chuyển">Di chuyển</option>
-                <option value="Giải trí">Giải trí</option>
-                <option value="Khác">Khác</option>
-              </select>
-            </label>
-            <label>
-              Ngày chi tiêu
-              <input id="manualDate" type="date" />
-            </label>
-            <button type="submit" class="btn btn-primary">Thêm chi tiêu</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="section-heading">
-        <h2>Danh sách chi tiêu</h2>
-      </div>
-      <div class="table-wrapper">
-        <table>
-          <thead>
-            <tr>
-              <th>Ngày</th>
-              <th>Ghi chú</th>
-              <th>Loại</th>
-              <th>Số tiền</th>
-              <th>Ảnh</th>
-            </tr>
-          </thead>
-          <tbody id="expenseTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="readme" class="card docs-card">
-      <div class="section-heading">
-        <h2>Hướng dẫn deploy lên GitHub</h2>
-      </div>
-      <ol>
-        <li>Tạo kho chứa mới trên GitHub.</li>
-        <li>Đẩy toàn bộ thư mục `finance` lên kho.</li>
-        <li>Vào Settings &gt; Pages, chọn branch `main` và thư mục `/`.</li>
-        <li>Lưu lại. GitHub Pages sẽ tạo đường dẫn tĩnh cho trang.</li>
-        <li>Mở `index.html` trên trình duyệt hoặc truy cập link GitHub Pages.</li>
-      </ol>
-      <p>Ứng dụng lưu dữ liệu hồ sơ và chi tiêu trong trình duyệt, nên bạn có thể dùng lại khi mở lại trang.</p>
-    </section>
-  </div>
-
-  <script src="script.js"></script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
