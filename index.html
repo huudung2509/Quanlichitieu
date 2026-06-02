@@ -1,1 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản Lý Chi Tiêu</title>
 
+<style>
+body{
+    font-family:Arial,sans-serif;
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+input,button{
+    padding:10px;
+    margin:5px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:8px;
+}
+
+.total{
+    font-size:22px;
+    font-weight:bold;
+    margin-top:15px;
+}
+</style>
+</head>
+<body>
+
+<h1>💰 Quản Lý Chi Tiêu Cá Nhân</h1>
+
+<input id="name" placeholder="Nội dung">
+<input id="money" type="number" placeholder="Số tiền">
+
+<button onclick="addExpense()">Thêm</button>
+
+<div class="total">
+Tổng chi: <span id="total">0</span> VNĐ
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Nội dung</th>
+<th>Số tiền</th>
+<th>Xóa</th>
+</tr>
+</thead>
+
+<tbody id="list"></tbody>
+</table>
+
+<script>
+let expenses =
+JSON.parse(localStorage.getItem("expenses") || "[]");
+
+function render(){
+    let html="";
+    let total=0;
+
+    expenses.forEach((e,i)=>{
+        total += Number(e.money);
+
+        html += `
+        <tr>
+            <td>${e.name}</td>
+            <td>${Number(e.money).toLocaleString()} VNĐ</td>
+            <td>
+                <button onclick="removeExpense(${i})">
+                    Xóa
+                </button>
+            </td>
+        </tr>`;
+    });
+
+    document.getElementById("list").innerHTML = html;
+    document.getElementById("total").innerText =
+        total.toLocaleString();
+
+    localStorage.setItem(
+        "expenses",
+        JSON.stringify(expenses)
+    );
+}
+
+function addExpense(){
+    const name =
+        document.getElementById("name").value;
+
+    const money =
+        document.getElementById("money").value;
+
+    if(!name || !money) return;
+
+    expenses.push({
+        name,
+        money
+    });
+
+    document.getElementById("name").value="";
+    document.getElementById("money").value="";
+
+    render();
+}
+
+function removeExpense(i){
+    expenses.splice(i,1);
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
