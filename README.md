@@ -1,33 +1,25 @@
 # Ứng dụng Quản lý Chi tiêu Cá nhân
 
-Ứng dụng web này giúp bạn:
+Phiên bản thực dụng giúp bạn:
 
-- Quản lý hồ sơ cá nhân (tên, email, ngân sách tháng).
-- Thêm chi tiêu qua hai hình thức: chụp ảnh + nhập số tiền hoặc nhập tay.
-- Tự động tính tổng chi, số dư còn lại và hiển thị danh sách chi tiêu.
-- Lưu dữ liệu trực tiếp trong trình duyệt bằng `localStorage`.
-
-## Tính năng chính
-
-1. Profile cá nhân: tên, email, ngân sách tháng.
-2. Chụp ảnh hàng hóa/hóa đơn rồi nhập số tiền.
-3. Nhập tay chi tiêu với tên, loại, ngày và số tiền.
-4. Hiển thị tổng chi tiêu, số dư, số lượng giao dịch.
-5. Lưu dữ liệu local, mở lại trang sẽ giữ lại thông tin.
+- Nhập nhanh chi tiêu theo ngày, loại và số tiền.
+- Lưu lại ghi chú và ảnh hóa đơn tùy chọn.
+- Xem số dư còn lại theo ngân sách tháng.
+- Xem danh sách chi tiêu và mở chi tiết từng giao dịch.
 
 ## Cách chạy
 
 1. Mở `index.html` trong trình duyệt.
-2. Hoặc chạy một server tĩnh nếu muốn (ví dụ bằng Live Server hoặc `python -m http.server`).
+2. Hoặc chạy server tĩnh nếu muốn: `python -m http.server`.
 
-## Cách dùng
+## Hướng dẫn sử dụng
 
-1. Mở `index.html` trong trình duyệt.
-2. Nhập thông tin hồ sơ và lưu lại.
-3. Chọn "Chụp ảnh + số tiền" để thêm chi tiêu qua ảnh, hoặc "Nhập tay" để thêm thủ công.
-4. Xem tổng chi tiêu, số dư và danh sách các giao dịch.
+- Nhập ngày, mục chi, số tiền và loại chi tiêu.
+- Nhấn "Lưu chi tiêu" để thêm giao dịch.
+- Nhấn vào một dòng trong danh sách để xem chi tiết.
+- Nhập ngân sách tháng và nhấn "Lưu" để theo dõi số dư.
 
 ## Lưu ý
 
-- Ứng dụng hiện tại lưu dữ liệu trên trình duyệt, không dùng server.
-- Nếu muốn dữ liệu đồng bộ nhiều thiết bị, bạn có thể mở rộng với backend và đăng nhập.
+- Dữ liệu được lưu cục bộ trong trình duyệt với `localStorage`.
+- Nếu muốn dùng nhiều thiết bị, cần thêm backend hoặc đồng bộ.

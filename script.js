@@ -1,56 +1,44 @@
-const profileForm = document.getElementById("profileForm");
-const profileButton = document.getElementById("profileButton");
-const profileModal = document.getElementById("profileModal");
-const closeProfileModal = document.getElementById("closeProfileModal");
-const profileAvatar = document.getElementById("profileAvatar");
-const avatarPreview = document.getElementById("avatarPreview");
-const avatarPreviewImage = document.getElementById("avatarPreviewImage");
-const avatarPreviewText = document.getElementById("avatarPreviewText");
-const avatarImage = document.getElementById("avatarImage");
-const profileSummaryText = document.getElementById("profileSummaryText");
-const profileName = document.getElementById("profileName");
-const profileEmail = document.getElementById("profileEmail");
-const profileBudget = document.getElementById("profileBudget");
-const totalSpentEl = document.getElementById("totalSpent");
-const remainingBalanceEl = document.getElementById("remainingBalance");
-const expenseCountEl = document.getElementById("expenseCount");
+const expenseForm = document.getElementById("expenseForm");
+const expenseDate = document.getElementById("expenseDate");
+const expenseTitle = document.getElementById("expenseTitle");
+const expenseAmount = document.getElementById("expenseAmount");
+const expenseCategory = document.getElementById("expenseCategory");
+const expenseNote = document.getElementById("expenseNote");
+const expenseImage = document.getElementById("expenseImage");
+const budgetInput = document.getElementById("budgetInput");
+const saveBudgetButton = document.getElementById("saveBudgetButton");
+const summarySpent = document.getElementById("summarySpent");
+const summaryRemaining = document.getElementById("summaryRemaining");
+const summaryCount = document.getElementById("summaryCount");
+const budgetAmount = document.getElementById("budgetAmount");
+const budgetSpent = document.getElementById("budgetSpent");
+const budgetRemaining = document.getElementById("budgetRemaining");
 const expenseTableBody = document.getElementById("expenseTableBody");
-const photoForm = document.getElementById("photoForm");
-const manualForm = document.getElementById("manualForm");
-const showPhotoMode = document.getElementById("showPhotoMode");
-const showManualMode = document.getElementById("showManualMode");
-const photoMode = document.getElementById("photoMode");
-const manualMode = document.getElementById("manualMode");
-const photoFile = document.getElementById("photoFile");
-const cameraButton = document.getElementById("cameraButton");
-const photoPreview = document.getElementById("photoPreview");
-const photoPreviewContainer = document.getElementById("photoPreviewContainer");
-const photoAmount = document.getElementById("photoAmount");
-const photoNote = document.getElementById("photoNote");
-const manualTitle = document.getElementById("manualTitle");
-const manualAmount = document.getElementById("manualAmount");
-const manualCategory = document.getElementById("manualCategory");
-const manualDate = document.getElementById("manualDate");
+const detailModal = document.getElementById("detailModal");
+const closeDetailModal = document.getElementById("closeDetailModal");
+const detailDate = document.getElementById("detailDate");
+const detailTitle = document.getElementById("detailTitle");
+const detailCategory = document.getElementById("detailCategory");
+const detailAmount = document.getElementById("detailAmount");
+const detailNote = document.getElementById("detailNote");
+const detailImage = document.getElementById("detailImage");
+const detailImageContainer = document.getElementById("detailImageContainer");
 
-const STORAGE_KEY = "financeManagerAppData";
+const STORAGE_KEY = "practicalExpenseApp";
+
 const defaultState = {
-  profile: {
-    name: "",
-    email: "",
-    budget: 0,
-    avatar: null,
-  },
+  budget: 0,
   expenses: [],
 };
 
 function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
-  if (!saved) return defaultState;
+  if (!saved) return { ...defaultState };
   try {
     return JSON.parse(saved);
   } catch (error) {
-    console.warn("Không thể đọc dữ liệu cục bộ.", error);
-    return defaultState;
+    console.warn("Không thể đọc dữ liệu cục bộ", error);
+    return { ...defaultState };
   }
 }
 
@@ -66,8 +54,8 @@ function formatCurrency(value) {
   }).format(value);
 }
 
-function formatDate(dateString) {
-  const date = new Date(dateString);
+function formatDate(value) {
+  const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "-";
   return date.toLocaleDateString("vi-VN", {
     day: "2-digit",
@@ -77,280 +65,120 @@ function formatDate(dateString) {
 }
 
 function renderState(state) {
-  profileName.value = state.profile.name;
-  profileEmail.value = state.profile.email;
-  profileBudget.value = state.profile.budget || "";
+  const totalSpent = state.expenses.reduce((sum, item) => sum + Number(item.amount), 0);
+  const remaining = Number(state.budget) - totalSpent;
 
-  if (state.profile.avatar) {
-    avatarPreviewImage.src = state.profile.avatar;
-    avatarPreviewImage.hidden = false;
-    avatarPreviewText.hidden = true;
-    avatarImage.innerHTML = `<img src="${state.profile.avatar}" alt="Avatar" />`;
-  } else {
-    avatarPreviewImage.hidden = true;
-    avatarPreviewText.hidden = false;
-    avatarImage.textContent = state.profile.name
-      ? state.profile.name.charAt(0).toUpperCase()
-      : "P";
-  }
+  summarySpent.textContent = formatCurrency(totalSpent);
+  summaryRemaining.textContent = formatCurrency(remaining >= 0 ? remaining : 0);
+  summaryCount.textContent = state.expenses.length;
+  budgetAmount.textContent = formatCurrency(state.budget);
+  budgetSpent.textContent = formatCurrency(totalSpent);
+  budgetRemaining.textContent = formatCurrency(remaining >= 0 ? remaining : 0);
 
-  profileSummaryText.textContent = state.profile.name
-    ? state.profile.name
-    : "Chỉnh hồ sơ";
-
-  const totalSpent = state.expenses.reduce(
-    (sum, expense) => sum + Number(expense.amount),
-    0,
-  );
-  const budget = Number(state.profile.budget) || 0;
-  const remaining = budget - totalSpent;
-
-  totalSpentEl.textContent = formatCurrency(totalSpent);
-  remainingBalanceEl.textContent = formatCurrency(
-    remaining >= 0 ? remaining : 0,
-  );
-  expenseCountEl.textContent = state.expenses.length;
   expenseTableBody.innerHTML = "";
-
   state.expenses
     .slice()
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .forEach((expense) => {
       const row = document.createElement("tr");
-
+      row.dataset.id = expense.id;
       row.innerHTML = `
         <td>${formatDate(expense.date)}</td>
-        <td>${expense.title || expense.note || "Chi tiêu"}</td>
-        <td>${expense.category || expense.type || "Khác"}</td>
+        <td>${expense.title}</td>
+        <td>${expense.category}</td>
         <td>${formatCurrency(expense.amount)}</td>
-        <td>${expense.image ? `<img src="${expense.image}" alt="Ảnh chi tiêu" />` : "-"}</td>
       `;
-
+      row.addEventListener("click", () => openDetail(expense));
       expenseTableBody.appendChild(row);
     });
-
-  renderChart(state);
 }
 
-function renderChart(state) {
-  const canvas = document.getElementById("expenseChart");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const data = {};
-  state.expenses.forEach((expense) => {
-    const key = expense.category || expense.type || "Khác";
-    data[key] = (data[key] || 0) + Number(expense.amount);
-  });
+function openDetail(expense) {
+  detailDate.textContent = formatDate(expense.date);
+  detailTitle.textContent = expense.title;
+  detailCategory.textContent = expense.category;
+  detailAmount.textContent = formatCurrency(expense.amount);
+  detailNote.textContent = expense.note || "Không có";
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.textAlign = "center";
-  ctx.font = "16px Inter, system-ui";
-  ctx.fillStyle = "#475569";
-
-  const categories = Object.keys(data);
-  const values = Object.values(data);
-  if (categories.length === 0) {
-    ctx.fillText(
-      "Chưa có chi tiêu để hiển thị biểu đồ",
-      canvas.width / 2,
-      canvas.height / 2,
-    );
-    return;
+  if (expense.image) {
+    detailImage.src = expense.image;
+    detailImage.hidden = false;
+    detailImageContainer.style.display = "grid";
+  } else {
+    detailImage.hidden = true;
+    detailImageContainer.style.display = "none";
   }
 
-  const maxValue = Math.max(...values);
-  const paddingX = 60;
-  const paddingY = 40;
-  const chartWidth = canvas.width - paddingX * 2;
-  const chartHeight = canvas.height - paddingY * 2;
-  const barWidth = Math.min(64, chartWidth / categories.length - 20);
-
-  ctx.strokeStyle = "#e2e8f0";
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 4; i += 1) {
-    const y = paddingY + (chartHeight / 4) * i;
-    ctx.beginPath();
-    ctx.moveTo(paddingX, y);
-    ctx.lineTo(canvas.width - paddingX, y);
-    ctx.stroke();
-  }
-
-  const colors = ["#3b82f6", "#10b981", "#f97316", "#8b5cf6", "#ec4899"];
-  categories.forEach((category, index) => {
-    const value = data[category];
-    const x = paddingX + index * (barWidth + 24) + 12;
-    const barHeight = maxValue === 0 ? 0 : (value / maxValue) * (chartHeight - 24);
-    const y = paddingY + chartHeight - barHeight;
-
-    ctx.fillStyle = colors[index % colors.length];
-    ctx.fillRect(x, y, barWidth, barHeight);
-
-    ctx.fillStyle = "#0f172a";
-    ctx.font = "600 14px Inter, system-ui";
-    ctx.fillText(formatCurrency(value), x + barWidth / 2, y - 10);
-
-    ctx.fillStyle = "#475569";
-    ctx.font = "13px Inter, system-ui";
-    const labelX = x + barWidth / 2;
-    const labelY = paddingY + chartHeight + 20;
-    const lines = category.split(" ");
-    lines.forEach((word, idx) => {
-      ctx.fillText(word, labelX, labelY + idx * 16);
-    });
-  });
+  detailModal.classList.remove("hidden");
 }
 
-function toggleMode(showPhoto) {
-  showPhotoMode.classList.toggle("active", showPhoto);
-  showManualMode.classList.toggle("active", !showPhoto);
-  photoMode.classList.toggle("hidden", !showPhoto);
-  manualMode.classList.toggle("hidden", showPhoto);
-}
-
-function readImageFile(file) {
+function handleImageFile(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("Không thể đọc ảnh."));
+    reader.onerror = () => reject(new Error("Không thể đọc ảnh"));
     reader.readAsDataURL(file);
   });
 }
 
-showPhotoMode.addEventListener("click", () => toggleMode(true));
-showManualMode.addEventListener("click", () => toggleMode(false));
-
-cameraButton.addEventListener("click", () => {
-  photoFile.click();
-});
-
-profileButton.addEventListener("click", () => {
-  profileModal.classList.remove("hidden");
-});
-
-closeProfileModal.addEventListener("click", () => {
-  profileModal.classList.add("hidden");
-});
-
-profileAvatar.addEventListener("change", async () => {
-  const file = profileAvatar.files[0];
-  if (!file) return;
-  try {
-    const dataUrl = await readImageFile(file);
-    avatarPreviewImage.src = dataUrl;
-    avatarPreviewImage.hidden = false;
-    avatarPreviewText.hidden = true;
-  } catch (error) {
-    console.error(error);
-  }
-});
-
-photoFile.addEventListener("change", async () => {
-  const file = photoFile.files[0];
-  if (!file) {
-    photoPreviewContainer.hidden = true;
-    return;
-  }
-
-  try {
-    const dataUrl = await readImageFile(file);
-    photoPreview.src = dataUrl;
-    photoPreviewContainer.hidden = false;
-  } catch (error) {
-    console.error(error);
-    photoPreviewContainer.hidden = true;
-  }
-});
-
-profileForm.addEventListener("submit", (event) => {
+expenseForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const state = loadState();
-  state.profile.name = profileName.value.trim();
-  state.profile.email = profileEmail.value.trim();
-  state.profile.budget = Number(profileBudget.value) || 0;
-  if (avatarPreviewImage.src) {
-    state.profile.avatar = avatarPreviewImage.src;
-  }
-  saveState(state);
-  renderState(state);
-  profileModal.classList.add("hidden");
-  profileAvatar.value = "";
-  alert("Hồ sơ đã được lưu.");
-});
+  const date = expenseDate.value || new Date().toISOString().slice(0, 10);
+  const title = expenseTitle.value.trim();
+  const amount = Number(expenseAmount.value);
+  const category = expenseCategory.value;
+  const note = expenseNote.value.trim();
+  const file = expenseImage.files[0];
 
-photoForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const file = photoFile.files[0];
-  if (!file) {
-    alert("Vui lòng chọn ảnh hàng hóa hoặc hóa đơn.");
+  if (!title || !amount || amount <= 0) {
+    alert("Vui lòng nhập đầy đủ tên chi tiêu và số tiền hợp lệ.");
     return;
   }
 
-  const amount = Number(photoAmount.value);
-  if (!amount || amount <= 0) {
-    alert("Vui lòng nhập số tiền hợp lệ.");
-    return;
-  }
-
-  try {
-    const imageBase64 = await readImageFile(file);
-    const state = loadState();
-    state.expenses.push({
-      id: Date.now(),
-      date: new Date().toISOString(),
-      title: "Chi tiêu qua ảnh",
-      note: photoNote.value.trim(),
-      category: "Ảnh",
-      amount,
-      type: "Chụp ảnh + số tiền",
-      image: imageBase64,
-    });
-    saveState(state);
-    renderState(state);
-    photoForm.reset();
-    photoPreviewContainer.hidden = true;
-    alert("Chi tiêu đã được thêm thành công.");
-  } catch (error) {
-    console.error(error);
-    alert("Không thể xử lý ảnh. Vui lòng thử lại.");
-  }
-});
-
-manualForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const title = manualTitle.value.trim();
-  const amount = Number(manualAmount.value);
-  const category = manualCategory.value;
-  const date = manualDate.value || new Date().toISOString();
-
-  if (!title) {
-    alert("Vui lòng nhập tên chi tiêu.");
-    return;
-  }
-
-  if (!amount || amount <= 0) {
-    alert("Vui lòng nhập số tiền hợp lệ.");
-    return;
+  let imageData = null;
+  if (file) {
+    try {
+      imageData = await handleImageFile(file);
+    } catch (error) {
+      console.warn(error);
+    }
   }
 
   const state = loadState();
   state.expenses.push({
-    id: Date.now(),
+    id: Date.now().toString(),
     date,
     title,
-    note: "",
-    category,
     amount,
-    type: "Nhập tay",
-    image: null,
+    category,
+    note,
+    image: imageData,
   });
+
   saveState(state);
   renderState(state);
-  manualForm.reset();
-  alert("Chi tiêu đã được thêm thành công.");
+  expenseForm.reset();
+});
+
+saveBudgetButton.addEventListener("click", () => {
+  const value = Number(budgetInput.value);
+  if (!value || value < 0) {
+    alert("Nhập ngân sách hợp lệ.");
+    return;
+  }
+
+  const state = loadState();
+  state.budget = value;
+  saveState(state);
+  renderState(state);
+  budgetInput.value = "";
+});
+
+closeDetailModal.addEventListener("click", () => {
+  detailModal.classList.add("hidden");
 });
 
 window.addEventListener("DOMContentLoaded", () => {
   const state = loadState();
   renderState(state);
-  toggleMode(true);
 });
