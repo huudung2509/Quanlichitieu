@@ -20,13 +20,12 @@
 1. Mở `index.html` trong trình duyệt.
 2. Hoặc chạy một server tĩnh nếu muốn (ví dụ bằng Live Server hoặc `python -m http.server`).
 
-## Deploy lên GitHub
+## Cách dùng
 
-1. Tạo repository mới trên GitHub.
-2. Đẩy toàn bộ thư mục `finance` lên repository.
-3. Vào `Settings` &gt; `Pages`.
-4. Chọn branch `main` và thư mục `/` hoặc `root`.
-5. Lưu lại và truy cập link GitHub Pages được cung cấp.
+1. Mở `index.html` trong trình duyệt.
+2. Nhập thông tin hồ sơ và lưu lại.
+3. Chọn "Chụp ảnh + số tiền" để thêm chi tiêu qua ảnh, hoặc "Nhập tay" để thêm thủ công.
+4. Xem tổng chi tiêu, số dư và danh sách các giao dịch.
 
 ## Lưu ý
 

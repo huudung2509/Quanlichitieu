@@ -23,7 +23,6 @@
             <span id="avatarImage" class="avatar-circle"></span>
             <span id="profileSummaryText">Chỉnh hồ sơ</span>
           </button>
-          <a class="deploy-link" href="#readme">Deploy lên GitHub</a>
         </div>
       </header>
 
@@ -69,6 +68,62 @@
         </div>
       </div>
 
+      <div id="expenseDetailModal" class="modal hidden">
+        <div class="modal-dialog">
+          <div class="modal-header">
+            <div>
+              <h2>Chi tiết chi tiêu</h2>
+              <p>Xem thông tin đầy đủ cho mỗi giao dịch.</p>
+            </div>
+            <button id="closeDetailModal" type="button" class="close-button">
+              ×
+            </button>
+          </div>
+          <div class="detail-grid">
+            <div>
+              <strong>Ngày</strong>
+              <p id="detailDate">-</p>
+            </div>
+            <div>
+              <strong>Loại / Hình thức</strong>
+              <p id="detailCategory">-</p>
+            </div>
+            <div>
+              <strong>Số tiền</strong>
+              <p id="detailAmount">-</p>
+            </div>
+            <div>
+              <strong>Ghi chú</strong>
+              <p id="detailNote">-</p>
+            </div>
+            <div class="detail-image" id="detailImageContainer">
+              <strong>Ảnh</strong>
+              <img id="detailImage" alt="Ảnh chi tiết" hidden />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="profile-overview-card card">
+        <div class="section-heading">
+          <h2>Hồ sơ của bạn</h2>
+          <button id="editProfileButton" type="button" class="btn btn-secondary">
+            Chỉnh hồ sơ
+          </button>
+        </div>
+        <div class="profile-overview">
+          <div class="profile-avatar-big" id="profileAvatarBig"></div>
+          <div class="profile-info">
+            <p class="profile-label">Tên</p>
+            <strong id="profileNameSummary">Chưa có</strong>
+            <p class="profile-label">Email</p>
+            <span id="profileEmailSummary">Chưa có</span>
+            <p class="profile-label">Ngân sách tháng</p>
+            <span id="profileBudgetSummary">0₫</span>
+          </div>
+        </div>
+      </section>
+
       <section class="grid-2">
         <div class="card">
           <div class="section-heading">
@@ -110,10 +165,24 @@
             <form id="photoForm" class="form-grid">
               <label>
                 Ảnh hàng hóa / hóa đơn
-                <input id="photoFile" type="file" accept="image/*" required />
+                <button
+                  id="cameraButton"
+                  type="button"
+                  class="btn btn-secondary"
+                >
+                  Chụp ảnh hàng hóa
+                </button>
+                <input
+                  id="photoFile"
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  hidden
+                  required
+                />
                 <small class="hint"
-                  >Trên điện thoại chọn camera hoặc file; trên máy tính chọn ảnh
-                  từ thiết bị.</small
+                  >Nhấn vào nút để mở camera trên điện thoại hoặc chọn ảnh từ
+                  thiết bị.</small
                 >
               </label>
               <div class="image-preview" id="photoPreviewContainer" hidden>
@@ -183,6 +252,16 @@
         </div>
       </section>
 
+      <section class="card chart-card">
+        <div class="section-heading">
+          <h2>Biểu đồ chi tiêu</h2>
+        </div>
+        <div class="chart-container">
+          <canvas id="expenseChart" width="720" height="320"></canvas>
+          <p class="chart-note">Biểu đồ tổng chi tiêu theo loại</p>
+        </div>
+      </section>
+
       <section class="card">
         <div class="section-heading">
           <h2>Danh sách chi tiêu</h2>
@@ -205,20 +284,20 @@
 
       <section id="readme" class="card docs-card">
         <div class="section-heading">
-          <h2>Hướng dẫn deploy lên GitHub</h2>
+          <h2>Hướng dẫn sử dụng</h2>
         </div>
         <ol>
-          <li>Tạo kho chứa mới trên GitHub.</li>
-          <li>Đẩy toàn bộ thư mục `finance` lên kho.</li>
-          <li>Vào Settings &gt; Pages, chọn branch `main` và thư mục `/`.</li>
-          <li>Lưu lại. GitHub Pages sẽ tạo đường dẫn tĩnh cho trang.</li>
+          <li>Nhập thông tin hồ sơ và lưu lại.</li>
+          <li>Chọn "Chụp ảnh + số tiền" để thêm chi tiêu qua ảnh.</li>
+          <li>Hoặc chọn "Nhập tay" để thêm chi tiêu bằng tên, loại và ngày.</li>
+          <li>Ứng dụng sẽ tính tổng chi tiêu và số dư còn lại tự động.</li>
           <li>
-            Mở `index.html` trên trình duyệt hoặc truy cập link GitHub Pages.
+            Đóng trang và mở lại, dữ liệu vẫn còn do lưu trong trình duyệt.
           </li>
         </ol>
         <p>
-          Ứng dụng lưu dữ liệu hồ sơ và chi tiêu trong trình duyệt, nên bạn có
-          thể dùng lại khi mở lại trang.
+          Nếu muốn sử dụng trên điện thoại, chọn camera hoặc ảnh từ thiết bị khi
+          chọn ảnh chi tiêu.
         </p>
       </section>
     </div>

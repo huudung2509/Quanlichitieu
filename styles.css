@@ -340,6 +340,29 @@ table {
   border-collapse: collapse;
 }
 
+.chart-card {
+  padding-bottom: 16px;
+}
+
+.chart-container {
+  position: relative;
+  padding: 24px 0 8px;
+}
+
+.chart-container canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(59, 130, 246, 0.12);
+}
+
+.chart-note {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 th,
 td {
   text-align: left;
